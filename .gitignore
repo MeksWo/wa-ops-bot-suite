@@ -1,0 +1,24 @@
+# Secrets & local Apps Script deployment config
+.env
+.env.*
+.clasp.json
+*.local.*
+credentials*.json
+service-account*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & temp exports
+node_modules/
+*.log
+*.tmp
+
+# Block private spreadsheets while preserving synthetic repo samples
+*.xlsx
+*.xls
+!sample-data/*.xlsx
+!sample-data/*.csv
