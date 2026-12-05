@@ -1,51 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="WA Ops Bot Suite">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="WA Ops Bot Suite">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#052e16"/>
-      <stop offset="55%" stop-color="#065f46"/>
+      <stop offset="0%" stop-color="#022c22"/>
+      <stop offset="52%" stop-color="#065f46"/>
       <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
-    <radialGradient id="glowA" cx="85%" cy="22%" r="45%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.30"/>
+    <radialGradient id="glowA" cx="84%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/>
       <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.4" fill="rgba(255,255,255,0.14)"/>
+    <radialGradient id="glowB" cx="14%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="rgba(255,255,255,0.12)"/>
     </pattern>
   </defs>
-  <rect width="1200" height="320" rx="22" fill="url(#bgGrad)"/>
-  <rect width="1200" height="320" rx="22" fill="url(#dotGrid)"/>
-  <rect width="1200" height="320" rx="22" fill="url(#glowA)"/>
+  <style>
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.18); }
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -36; }
+    }
+    .pulseDot { transform-box: fill-box; transform-origin: center; animation: pulseGlow 2.4s ease-in-out infinite; }
+    .floatPanel { animation: floatCard 5.2s ease-in-out infinite; }
+    .dashFlow { animation: dashMove 2.2s linear infinite; }
+  </style>
 
-  <!-- Top highlight bar -->
-  <rect x="48" y="34" width="68" height="5" rx="2.5" fill="#34d399"/>
+  <!-- Layered atmospheric backdrop -->
+  <rect width="1280" height="360" rx="24" fill="url(#bgGrad)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#gridPat)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glowA)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glowB)"/>
+  <path d="M0 24 C0 10.7 10.7 0 24 0 L760 0 L520 360 L24 360 C10.7 360 0 349.3 0 336 Z" fill="url(#sheenGrad)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="23.25" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
 
-  <!-- Geometric ornaments right -->
-  <g opacity="0.22" stroke="#ffffff" fill="none">
-    <circle cx="1015" cy="160" r="118" stroke-width="1.5" stroke-dasharray="6 8"/>
-    <circle cx="1015" cy="160" r="82" stroke-width="1.5"/>
-  </g>
-  <g transform="translate(945, 90)">
-    <rect width="140" height="140" rx="30" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-    <g transform="translate(26, 26)" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M18 68l6-16A26 26 0 1 1 44 68a25.7 25.7 0 0 1-14-4.1L18 68z"/><path d="M34 40h20M34 48h13"/>
-    </g>
-  </g>
+  <!-- Left brand accent rail -->
+  <rect x="44" y="48" width="4" height="264" rx="2" fill="#34d399" opacity="0.85"/>
 
   <!-- Category pill -->
-  <g transform="translate(96, 56)">
-    <rect width="250" height="28" rx="14" fill="rgba(15,23,42,0.42)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-    <circle cx="16" cy="14" r="4" fill="#34d399"/>
-    <text x="29" y="18.5" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.06em">WHATSAPP WEBHOOK AUTOMATION</text>
+  <g transform="translate(72, 48)">
+    <rect width="200" height="30" rx="15" fill="rgba(15,23,42,0.55)" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+    <circle cx="17" cy="15" r="4.5" fill="#34d399" class="pulseDot"/>
+    <text x="31" y="19.5" fill="#e2e8f0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.08em">SERVERLESS BOT SUITE</text>
   </g>
 
   <!-- Main Heading & Subtitle -->
-  <text x="96" y="142" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-0.02em">WA Ops Bot Suite</text>
-  <text x="96" y="186" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="500">Unified Webhook Router &amp; Standalone Modules for Order Lookup, Incident Recap &amp; Shift Roster</text>
+  <text x="72" y="146" fill="#ffffff" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-0.025em">WA Ops Bot Suite</text>
+  <text x="72" y="194" fill="#cbd5e1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="19" font-weight="500">Modular WhatsApp Webhook Bots: Order Lookup, Incident Recap &amp; Shift Roster</text>
 
-  <!-- Feature/Tech Pills -->
-  <g transform="translate(96, 236)"><rect width="164" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)" stroke-width="1"/><text x="82.0" y="20.5" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Fuzzy Levenshtein</text></g><g transform="translate(272, 236)"><rect width="132" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)" stroke-width="1"/><text x="66.0" y="20.5" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">Chunked Cache</text></g><g transform="translate(416, 236)"><rect width="180" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)" stroke-width="1"/><text x="90.0" y="20.5" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">NLP Incident Parser</text></g><g transform="translate(608, 236)"><rect width="196" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)" stroke-width="1"/><text x="98.0" y="20.5" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600">CSV/GViz Shift Matrix</text></g>
+  <!-- Translucent Feature/Tech Pills -->
+  <g transform="translate(72, 242)"><rect width="134" height="32" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><circle cx="15" cy="16" r="3.5" fill="#34d399"/><text x="27" y="20.5" fill="#f1f5f9" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Unified 3-in-1</text></g><g transform="translate(216, 242)"><rect width="156" height="32" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><circle cx="15" cy="16" r="3.5" fill="#34d399"/><text x="27" y="20.5" fill="#f1f5f9" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">3 Standalone Bots</text></g><g transform="translate(382, 242)"><rect width="156" height="32" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><circle cx="15" cy="16" r="3.5" fill="#34d399"/><text x="27" y="20.5" fill="#f1f5f9" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Fuzzy Levenshtein</text></g><g transform="translate(548, 242)"><rect width="156" height="32" rx="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/><circle cx="15" cy="16" r="3.5" fill="#34d399"/><text x="27" y="20.5" fill="#f1f5f9" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Private-Only Gate</text></g>
 
-  <!-- Subtle Author Signature -->
-  <text x="1152" y="294" text-anchor="end" fill="rgba(255,255,255,0.62)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="600">Built by Apmaus · github.com/MeksWo</text>
+  <!-- Subtle Author Micro-Bar -->
+  <text x="72" y="326" fill="rgba(226,232,240,0.62)" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.08em">APMAUS · OPEN-SOURCE PORTFOLIO · MIT</text>
+
+  <!-- Bespoke Right Telemetry Artwork -->
+  <g class="floatPanel">
+    
+    <g transform="translate(835, 36)">
+      <rect width="405" height="288" rx="22" fill="rgba(15,23,42,0.64)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+      <!-- Animated dashed connector lines -->
+      <path d="M138 144 C180 144, 185 66, 224 66" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" class="dashFlow"/>
+      <line x1="138" y1="144" x2="224" y2="144" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" class="dashFlow"/>
+      <path d="M138 144 C180 144, 185 222, 224 222" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4" class="dashFlow"/>
+      <!-- Central Router Hub -->
+      <rect x="22" y="102" width="116" height="84" rx="16" fill="rgba(16,185,129,0.18)" stroke="#34d399" stroke-width="1.6"/>
+      <circle cx="40" cy="122" r="4.5" fill="#34d399" class="pulseDot"/>
+      <text x="80" y="142" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="800">Fonnte</text>
+      <text x="80" y="160" text-anchor="middle" fill="#a7f3d0" font-family="Cascadia Code, monospace" font-size="11" font-weight="700">doPost(e)</text>
+      <!-- Module 1 Pill -->
+      <rect x="224" y="38" width="158" height="56" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(52,211,153,0.45)" stroke-width="1.2"/>
+      <text x="242" y="61" fill="#34d399" font-family="Cascadia Code, monospace" font-size="11.5" font-weight="800">/ Order Lookup</text>
+      <text x="242" y="80" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="11">Fuzzy + Cache</text>
+      <!-- Module 2 Pill -->
+      <rect x="224" y="116" width="158" height="56" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(56,189,248,0.45)" stroke-width="1.2"/>
+      <text x="242" y="139" fill="#38bdf8" font-family="Cascadia Code, monospace" font-size="11.5" font-weight="800">INFO Incident</text>
+      <text x="242" y="158" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="11">Private-Only Sync</text>
+      <!-- Module 3 Pill -->
+      <rect x="224" y="194" width="158" height="56" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(251,191,36,0.45)" stroke-width="1.2"/>
+      <text x="242" y="217" fill="#fbbf24" font-family="Cascadia Code, monospace" font-size="11.5" font-weight="800">! Shift Roster</text>
+      <text x="242" y="236" fill="#cbd5e1" font-family="Segoe UI, Inter, sans-serif" font-size="11">Date + Matrix CSV</text>
+    </g>
+  </g>
 </svg>
